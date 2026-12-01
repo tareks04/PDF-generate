@@ -21,6 +21,15 @@ An Android (Kotlin + Jetpack Compose + Material 3) educational study organizer t
   - Memory-safe `PdfDocument` generation with A4 Fit (centered, white background, zero cropping/distortion) and Original Size modes.
   - Embedded `PdfRenderer` scrollable & zoomable viewer; opens Android's native `PrintManager` Print / Save as PDF dialog only on explicit user action.
 
+## Web Edition
+
+The browser-based version is deployed separately and can be used without installing the Android APK:
+
+- **Live website:** https://tareks04.github.io/PDF-generate-website/
+- **Web source repository:** https://github.com/tareks04/PDF-generate-website
+
+The Web Edition stores its library in the current browser. It does not automatically sync with the Android app's Room database; use JSON backup/restore to move data between them.
+
 ## Optional Backend Relay (`backend/server.mjs`)
 
 Native Android fetches public HTTP/HTTPS image URLs directly via OkHttp without browser CORS restrictions. If you also want to route requests through a controlled allowlisted server relay:
