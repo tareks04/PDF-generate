@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Smart Page Library — পেজ লিংক স্ক্যান, অধ্যায়ভিত্তিক লাইব্রেরি এবং PDF তৈরি করুন।">
+  <title>Smart Page Library</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" data-page-link="dashboard" aria-label="Smart Page Library home">
+      <span class="brand-mark">SP</span>
+      <span class="brand-copy"><strong>Smart Page</strong><small>Library</small></span>
+    </a>
+    <div class="side-label" data-bn="ওয়ার্কস্পেস" data-en="WORKSPACE">ওয়ার্কস্পেস</div>
+    <nav class="nav-list">
+      <button class="nav-btn active" data-page="dashboard"><span class="nav-icon">⌂</span><span data-bn="ড্যাশবোর্ড" data-en="Dashboard">ড্যাশবোর্ড</span></button>
+      <button class="nav-btn" data-page="scanner"><span class="nav-icon">⌁</span><span data-bn="লিংক স্ক্যানার" data-en="Link Scanner">লিংক স্ক্যানার</span><span class="nav-new">NEW</span></button>
+      <button class="nav-btn" data-page="library"><span class="nav-icon">▤</span><span data-bn="আমার লাইব্রেরি" data-en="My Library">আমার লাইব্রেরি</span></button>
+      <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span><span data-bn="সেটিংস" data-en="Settings">সেটিংস</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="storage-card">
+        <span class="storage-icon">◈</span>
+        <strong data-bn="আপনার ব্যক্তিগত লাইব্রেরি" data-en="Your private library">আপনার ব্যক্তিগত লাইব্রেরি</strong>
+        <p data-bn="তথ্য এই ব্রাউজারেই সংরক্ষিত থাকে।" data-en="Your data stays in this browser.">তথ্য এই ব্রাউজারেই সংরক্ষিত থাকে।</p>
+      </div>
+      <div class="side-footer">SMART PAGE LIBRARY <span>•</span> WEB</div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <button class="mobile-menu icon-button" id="mobileMenu" aria-label="Open menu">☰</button>
+      <div class="breadcrumb"><span data-bn="স্মার্ট পেজ লাইব্রেরি" data-en="Smart Page Library">স্মার্ট পেজ লাইব্রেরি</span><span class="crumb-sep">/</span><strong id="currentPageTitle" data-bn="ড্যাশবোর্ড" data-en="Dashboard">ড্যাশবোর্ড</strong></div>
+      <div class="top-actions">
+        <button class="icon-button" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">☾</button>
+        <button class="language-btn" id="languageBtn" title="Change language">EN</button>
+        <div class="avatar">SP</div>
+      </div>
+    </header>
+
+    <section class="page active" id="page-dashboard">
+      <div class="welcome-row">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span data-bn="আপনার পড়াশোনার উপকরণ এক জায়গায়" data-en="Your study resources, organized">আপনার পড়াশোনার উপকরণ এক জায়গায়</span></div>
+          <h1 data-bn="স্বাগতম, শিক্ষার্থী!" data-en="Welcome, learner!">স্বাগতম, শিক্ষার্থী!</h1>
+          <p class="muted" data-bn="পেজ লিংক সংগ্রহ করুন, অধ্যায় সাজান, আর তৈরি করুন পরিপাটি PDF।" data-en="Collect page links, organize chapters, and create clean PDFs.">পেজ লিংক সংগ্রহ করুন, অধ্যায় সাজান, আর তৈরি করুন পরিপাটি PDF।</p>
+        </div>
+        <button class="primary-btn" data-go="scanner"><span>＋</span><span data-bn="নতুন স্ক্যান শুরু করুন" data-en="Start a new scan">নতুন স্ক্যান শুরু করুন</span></button>
+      </div>
+
+      <div class="hero-panel">
+        <div class="hero-content">
+          <span class="hero-kicker" data-bn="SMART STUDY WORKSPACE" data-en="SMART STUDY WORKSPACE">SMART STUDY WORKSPACE</span>
+          <h2 data-bn="আপনার বইয়ের পেজগুলোকে PDF-এ রূপ দিন" data-en="Turn book pages into organized PDFs">আপনার বইয়ের পেজগুলোকে PDF-এ রূপ দিন</h2>
+          <p data-bn="একটি পেজ URL দিন। ধারাবাহিক লিংক শনাক্ত করে যাচাই করুন, তারপর পছন্দের অধ্যায়ে সংরক্ষণ করুন।" data-en="Enter a page URL. Detect and validate consecutive links, then save them to the chapter you choose.">একটি পেজ URL দিন। ধারাবাহিক লিংক শনাক্ত করে যাচাই করুন, তারপর পছন্দের অধ্যায়ে সংরক্ষণ করুন।</p>
+          <button class="hero-btn" data-go="scanner"><span data-bn="লিংক স্ক্যান করুন" data-en="Scan page links">লিংক স্ক্যান করুন</span><span>↗</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-page page-back"><span></span><i></i><i></i><i></i></div>
+          <div class="art-page page-front"><div class="art-image"><span>▧</span></div><i></i><i></i><i class="short"></i><b>PDF</b></div>
+          <div class="art-chip">✓ <span data-bn="READY" data-en="READY">READY</span></div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div><h2 data-bn="আপনার লাইব্রেরি" data-en="Your library">আপনার লাইব্রেরি</h2><p data-bn="এক নজরে আপনার সংগ্রহ" data-en="A quick overview of your collection">এক নজরে আপনার সংগ্রহ</p></div>
+        <button class="text-btn" data-go="library"><span data-bn="সব দেখুন" data-en="View all">সব দেখুন</span> <span>→</span></button>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-icon violet">▤</div><div><span data-bn="সংরক্ষিত অধ্যায়" data-en="Saved chapters">সংরক্ষিত অধ্যায়</span><strong id="statChapters">০</strong><small data-bn="আপনার লাইব্রেরিতে" data-en="in your library">আপনার লাইব্রেরিতে</small></div></article>
+        <article class="stat-card"><div class="stat-icon blue">▧</div><div><span data-bn="মোট পেজ লিংক" data-en="Total page links">মোট পেজ লিংক</span><strong id="statPages">০</strong><small data-bn="সব অধ্যায় মিলিয়ে" data-en="across all chapters">সব অধ্যায় মিলিয়ে</small></div></article>
+        <article class="stat-card"><div class="stat-icon green">✓</div><div><span data-bn="বিষয়" data-en="Subjects">বিষয়</span><strong id="statSubjects">০</strong><small data-bn="যেখানে সংগ্রহ আছে" data-en="with saved content">যেখানে সংগ্রহ আছে</small></div></article>
+      </div>
+
+      <div class="section-heading subject-heading">
+        <div><h2 data-bn="বিষয়ভিত্তিক সংগ্রহ" data-en="Browse by subject">বিষয়ভিত্তিক সংগ্রহ</h2><p data-bn="বিষয় নির্বাচন করে অধ্যায় সাজান" data-en="Choose a subject to organize chapters">বিষয় নির্বাচন করে অধ্যায় সাজান</p></div>
+      </div>
+      <div class="subject-grid">
+        <button class="subject-card" data-subject-filter="physics"><span class="subject-symbol physics-symbol">∑</span><span><strong data-bn="পদার্থবিজ্ঞান" data-en="Physics">পদার্থবিজ্ঞান</strong><small data-bn="১ম ও ২য় পত্র • ২২ অধ্যায়" data-en="1st & 2nd paper • 22 chapters">১ম ও ২য় পত্র • ২২ অধ্যায়</small></span><span class="subject-arrow">↗</span></button>
+        <button class="subject-card" data-subject-filter="chemistry"><span class="subject-symbol chemistry-symbol">⚗</span><span><strong data-bn="রসায়ন" data-en="Chemistry">রসায়ন</strong><small data-bn="১ম ও ২য় পত্র • ১০ অধ্যায়" data-en="1st & 2nd paper • 10 chapters">১ম ও ২য় পত্র • ১০ অধ্যায়</small></span><span class="subject-arrow">↗</span></button>
+        <button class="subject-card" data-subject-filter="biology"><span class="subject-symbol biology-symbol">⌬</span><span><strong data-bn="জীববিজ্ঞান" data-en="Biology">জীববিজ্ঞান</strong><small data-bn="Botany ও Zoology • ২৪ অধ্যায়" data-en="Botany & Zoology • 24 chapters">Botany ও Zoology • ২৪ অধ্যায়</small></span><span class="subject-arrow">↗</span></button>
+      </div>
+      <div class="recent-section">
+        <div class="section-heading"><div><h2 data-bn="সম্প্রতি সংরক্ষিত" data-en="Recently saved">সম্প্রতি সংরক্ষিত</h2><p data-bn="সর্বশেষ আপডেট করা অধ্যায়" data-en="Your latest updated chapters">সর্বশেষ আপডেট করা অধ্যায়</p></div></div>
+        <div id="recentList" class="recent-list empty-state"><span class="empty-icon">▤</span><strong data-bn="এখনো কিছু সংরক্ষণ করা হয়নি" data-en="Nothing saved yet">এখনো কিছু সংরক্ষণ করা হয়নি</strong><p data-bn="প্রথম পেজ লিংক স্ক্যান করে আপনার লাইব্রেরি তৈরি করুন।" data-en="Scan your first page link to start building your library.">প্রথম পেজ লিংক স্ক্যান করে আপনার লাইব্রেরি তৈরি করুন।</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-scanner">
+      <div class="page-intro"><div><div class="eyebrow"><span class="eyebrow-dot"></span><span data-bn="লিংক সংগ্রহ ও যাচাই" data-en="Collect and validate links">লিংক সংগ্রহ ও যাচাই</span></div><h1 data-bn="পেজ লিংক স্ক্যানার" data-en="Page Link Scanner">পেজ লিংক স্ক্যানার</h1><p class="muted" data-bn="একটি URL থেকে ধারাবাহিক পেজ লিংক তৈরি করে প্রতিটি পেজ যাচাই করুন।" data-en="Generate consecutive page URLs from one link and validate each page.">একটি URL থেকে ধারাবাহিক পেজ লিংক তৈরি করে প্রতিটি পেজ যাচাই করুন।</p></div></div>
+      <div class="scanner-layout">
+        <div class="panel scanner-form-panel">
+          <div class="panel-heading"><div class="panel-icon">⌁</div><div><h2 data-bn="স্ক্যান কনফিগারেশন" data-en="Scan configuration">স্ক্যান কনফিগারেশন</h2><p data-bn="আপনার পেজ URL ও অধ্যায় নির্বাচন করুন" data-en="Set your page URL and destination chapter">আপনার পেজ URL ও অধ্যায় নির্বাচন করুন</p></div></div>
+          <div class="form-group">
+            <label for="sourceUrl" data-bn="একটি পেজ URL দিন" data-en="Enter a page URL">একটি পেজ URL দিন</label>
+            <div class="url-input-wrap"><span class="url-prefix">↗</span><input id="sourceUrl" type="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/book/pages/page_001.jpg"></div>
+            <div class="help-row"><span data-bn="URL-এর পেজ নম্বর স্বয়ংক্রিয়ভাবে শনাক্ত হবে।" data-en="The page number in the URL will be detected automatically.">URL-এর পেজ নম্বর স্বয়ংক্রিয়ভাবে শনাক্ত হবে।</span><button class="inline-btn" id="detectBtn" data-bn="আবার শনাক্ত করুন" data-en="Detect again">আবার শনাক্ত করুন</button></div>
+          </div>
+          <div class="detector-box" id="detectorBox">
+            <div class="detector-status"><span class="status-pulse"></span><strong data-bn="পেজ নম্বর শনাক্ত করুন" data-en="Detect the page number">পেজ নম্বর শনাক্ত করুন</strong></div>
+            <p id="detectorMessage" data-bn="একটি URL দিলে এখানে শনাক্ত করা নম্বরগুলো দেখাবে।" data-en="Detected number tokens will appear here after you enter a URL.">একটি URL দিলে এখানে শনাক্ত করা নম্বরগুলো দেখাবে।</p>
+            <div class="token-grid">
+              <div><label for="pageToken" data-bn="পেজ নম্বর" data-en="Page number">পেজ নম্বর</label><select id="pageToken" disabled><option value="">—</option></select></div>
+              <div><label for="startNumber" data-bn="শুরুর পেজ" data-en="Start page">শুরুর পেজ</label><input id="startNumber" type="number" min="0" value="1"></div>
+              <div><label for="pageCount" data-bn="কতটি পেজ" data-en="Number of pages">কতটি পেজ</label><input id="pageCount" type="number" min="1" max="300" value="20"></div>
+            </div>
+            <div class="optional-tokens">
+              <div><label for="chapterToken" data-bn="অধ্যায়ের নম্বর টোকেন (ঐচ্ছিক)" data-en="Chapter number token (optional)">অধ্যায়ের নম্বর টোকেন (ঐচ্ছিক)</label><select id="chapterToken" disabled><option value="">—</option></select></div>
+              <div><label for="chapterTokenValue" data-bn="অধ্যায় নম্বর বদলান" data-en="Set chapter number">অধ্যায় নম্বর বদলান</label><input id="chapterTokenValue" type="number" min="0" placeholder="যেমন ৯"></div>
+              <div><label for="bookToken" data-bn="বই নম্বর টোকেন (ঐচ্ছিক)" data-en="Book number token (optional)">বই নম্বর টোকেন (ঐচ্ছিক)</label><select id="bookToken" disabled><option value="">—</option></select></div>
+              <div><label for="bookTokenValue" data-bn="বই নম্বর বদলান" data-en="Set book number">বই নম্বর বদলান</label><input id="bookTokenValue" type="number" min="0" placeholder="যেমন ৫২৩"></div>
+            </div>
+          </div>
+          <details class="direct-links">
+            <summary><span data-bn="আমার কাছে সরাসরি একাধিক URL আছে" data-en="I already have multiple URLs">আমার কাছে সরাসরি একাধিক URL আছে</span><span class="summary-plus">＋</span></summary>
+            <div class="form-group"><label for="directUrls" data-bn="প্রতি লাইনে একটি URL" data-en="One URL per line">প্রতি লাইনে একটি URL</label><textarea id="directUrls" rows="4" placeholder="https://example.com/page_001.jpg&#10;https://example.com/page_002.jpg"></textarea><p class="field-note" data-bn="এখানে URL দিলে উপরের নম্বর থেকে ধারাবাহিক লিংক তৈরি না করে এই লিংকগুলোই যাচাই করা হবে।" data-en="When supplied, these URLs are checked as-is instead of generating a sequence above.">এখানে URL দিলে উপরের নম্বর থেকে ধারাবাহিক লিংক তৈরি না করে এই লিংকগুলোই যাচাই করা হবে।</p></div>
+          </details>
+          <div class="form-divider"></div>
+          <div class="panel-heading compact"><div class="panel-icon chapter-icon">▤</div><div><h2 data-bn="কোথায় সংরক্ষণ করবেন?" data-en="Where should these pages go?">কোথায় সংরক্ষণ করবেন?</h2><p data-bn="বিষয়, পত্র ও অধ্যায় নির্বাচন করুন" data-en="Choose subject, paper and chapter">বিষয়, পত্র ও অধ্যায় নির্বাচন করুন</p></div></div>
+          <div class="form-grid">
+            <div class="form-group"><label for="paperSelect" data-bn="বিষয় / পত্র" data-en="Subject / paper">বিষয় / পত্র</label><select id="paperSelect"></select></div>
+            <div class="form-group"><label for="chapterSelect" data-bn="অধ্যায়" data-en="Chapter">অধ্যায়</label><select id="chapterSelect"></select></div>
+            <div class="form-group full"><label for="customTitle" data-bn="অধ্যায়ের নাম (ঐচ্ছিক)" data-en="Chapter title (optional)">অধ্যায়ের নাম (ঐচ্ছিক)</label><input id="customTitle" type="text" placeholder="যেমন: গতিবিদ্যা"></div>
+          </div>
+          <div class="form-group save-mode-group"><label data-bn="আগের তথ্যের সঙ্গে কী করবেন?" data-en="How should existing pages be handled?">আগের তথ্যের সঙ্গে কী করবেন?</label><div class="segmented" id="saveMode"><button class="selected" data-mode="merge"><span>＋</span><span data-bn="মার্জ" data-en="Merge">মার্জ</span></button><button data-mode="replace"><span>↻</span><span data-bn="রিপ্লেস" data-en="Replace">রিপ্লেস</span></button></div><p class="field-note" id="modeHint" data-bn="মার্জ করলে আগের URL থাকবে; নতুন ও ডুপ্লিকেটমুক্ত URL যুক্ত হবে।" data-en="Merge keeps existing URLs and adds only new, unique links.">মার্জ করলে আগের URL থাকবে; নতুন ও ডুপ্লিকেটমুক্ত URL যুক্ত হবে।</p></div>
+          <div class="form-actions"><button class="secondary-btn" id="clearScanBtn" data-bn="রিসেট" data-en="Reset">রিসেট</button><button class="primary-btn" id="startScanBtn"><span>⌁</span><span data-bn="লিংক তৈরি ও যাচাই" data-en="Generate & validate links">লিংক তৈরি ও যাচাই</span></button></div>
+        </div>
+
+        <div class="panel scan-results-panel">
+          <div class="results-heading"><div><h2 data-bn="স্ক্যান ফলাফল" data-en="Scan results">স্ক্যান ফলাফল</h2><p data-bn="প্রতিটি পেজের যাচাই অবস্থা এখানে দেখাবে" data-en="Validation status for every page appears here">প্রতিটি পেজের যাচাই অবস্থা এখানে দেখাবে</p></div><span class="live-pill" id="scanState"><i></i><span data-bn="অপেক্ষমাণ" data-en="Waiting">অপেক্ষমাণ</span></span></div>
+          <div class="progress-block"><div class="progress-label"><span id="progressText" data-bn="স্ক্যান শুরু হয়নি" data-en="Scan not started">স্ক্যান শুরু হয়নি</span><strong id="progressPercent">০%</strong></div><div class="progress-track"><div id="progressBar"></div></div></div>
+          <div class="result-stats"><div><strong id="resultTotal">০</strong><span data-bn="মোট" data-en="Total">মোট</span></div><div><strong class="good-text" id="resultValid">০</strong><span data-bn="সঠিক" data-en="Valid">সঠিক</span></div><div><strong class="bad-text" id="resultFailed">০</strong><span data-bn="সমস্যা" data-en="Issues">সমস্যা</span></div></div>
+          <div class="result-toolbar"><strong data-bn="পেজ তালিকা" data-en="Page list">পেজ তালিকা</strong><div><button id="pauseScanBtn" class="small-btn" disabled data-bn="পজ" data-en="Pause">পজ</button><button id="retryFailedBtn" class="small-btn" disabled data-bn="আবার চেষ্টা" data-en="Retry failed">আবার চেষ্টা</button></div></div>
+          <div id="scanResults" class="scan-list empty-scan">
+            <div class="scan-placeholder"><div class="scan-placeholder-icon">⌁</div><strong data-bn="স্ক্যানের জন্য প্রস্তুত" data-en="Ready to scan">স্ক্যানের জন্য প্রস্তুত</strong><p data-bn="বাম পাশের ফর্ম পূরণ করে লিংক তৈরি ও যাচাই করুন।" data-en="Fill in the form and generate your page links.">বাম পাশের ফর্ম পূরণ করে লিংক তৈরি ও যাচাই করুন।</p></div>
+          </div>
+          <div class="save-results-footer"><span id="saveHint" data-bn="যাচাইকৃত পেজগুলো অধ্যায়ে সংরক্ষণ করা যাবে।" data-en="Validated pages can be saved to a chapter.">যাচাইকৃত পেজগুলো অধ্যায়ে সংরক্ষণ করা যাবে।</span><button class="primary-btn" id="saveChapterBtn" disabled><span>↓</span><span data-bn="অধ্যায়ে সংরক্ষণ" data-en="Save to chapter">অধ্যায়ে সংরক্ষণ</span></button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-library">
+      <div class="page-intro library-intro"><div><div class="eyebrow"><span class="eyebrow-dot"></span><span data-bn="আপনার সংরক্ষিত পেজগুলো" data-en="Your saved pages">আপনার সংরক্ষিত পেজগুলো</span></div><h1 data-bn="আমার লাইব্রেরি" data-en="My Library">আমার লাইব্রেরি</h1><p class="muted" data-bn="বিষয় ও অধ্যায় অনুযায়ী লিংক সাজান, কপি করুন, অথবা PDF বানান।" data-en="Organize links by subject and chapter, copy them, or create a PDF.">বিষয় ও অধ্যায় অনুযায়ী লিংক সাজান, কপি করুন, অথবা PDF বানান।</p></div><div class="library-actions"><button class="secondary-btn" id="exportBackupBtn">⇧ <span data-bn="ব্যাকআপ" data-en="Backup">ব্যাকআপ</span></button><button class="primary-btn" data-go="scanner">＋ <span data-bn="নতুন স্ক্যান" data-en="New scan">নতুন স্ক্যান</span></button></div></div>
+      <div class="library-toolbar"><div class="search-wrap"><span>⌕</span><input type="search" id="librarySearch" placeholder="অধ্যায় খুঁজুন..." data-placeholder-bn="অধ্যায় খুঁজুন..." data-placeholder-en="Search chapters..."></div><select id="libraryFilter"><option value="all" data-bn="সব বিষয়" data-en="All subjects">সব বিষয়</option><option value="physics">পদার্থবিজ্ঞান</option><option value="chemistry">রসায়ন</option><option value="biology">জীববিজ্ঞান</option></select><span class="item-count" id="libraryCount">০ অধ্যায়</span></div>
+      <div id="libraryGrid" class="library-grid empty-state"><span class="empty-icon">▤</span><strong data-bn="আপনার লাইব্রেরি এখনো খালি" data-en="Your library is empty">আপনার লাইব্রেরি এখনো খালি</strong><p data-bn="স্ক্যানার থেকে পেজ সংরক্ষণ করলে এখানে দেখতে পাবেন।" data-en="Save pages from the scanner and they will appear here.">স্ক্যানার থেকে পেজ সংরক্ষণ করলে এখানে দেখতে পাবেন।</p><button class="primary-btn" data-go="scanner">＋ <span data-bn="প্রথম স্ক্যান শুরু করুন" data-en="Start your first scan">প্রথম স্ক্যান শুরু করুন</span></button></div>
+    </section>
+
+    <section class="page" id="page-settings">
+      <div class="page-intro"><div><div class="eyebrow"><span class="eyebrow-dot"></span><span data-bn="আপনার পছন্দ অনুযায়ী" data-en="Make it yours">আপনার পছন্দ অনুযায়ী</span></div><h1 data-bn="সেটিংস" data-en="Settings">সেটিংস</h1><p class="muted" data-bn="ভাষা, থিম ও ইমেজ রিলে কনফিগার করুন।" data-en="Configure language, theme, and the image relay.">ভাষা, থিম ও ইমেজ রিলে কনফিগার করুন।</p></div></div>
+      <div class="settings-grid">
+        <div class="panel settings-panel"><div class="panel-heading"><div class="panel-icon">◐</div><div><h2 data-bn="চেহারা ও ভাষা" data-en="Appearance & language">চেহারা ও ভাষা</h2><p data-bn="অ্যাপটি নিজের মতো সাজান" data-en="Personalize how the app looks">অ্যাপটি নিজের মতো সাজান</p></div></div>
+          <div class="setting-row"><div><strong data-bn="ডার্ক মোড" data-en="Dark mode">ডার্ক মোড</strong><small data-bn="কম আলোতে আরামদায়কভাবে ব্যবহার করুন" data-en="A comfortable look in low light">কম আলোতে আরামদায়কভাবে ব্যবহার করুন</small></div><button class="switch" id="themeSwitch" role="switch" aria-checked="false"><span></span></button></div>
+          <div class="setting-row"><div><strong data-bn="বাংলা / English" data-en="বাংলা / English">বাংলা / English</strong><small data-bn="ইন্টারফেসের ভাষা নির্বাচন করুন" data-en="Choose your interface language">ইন্টারফেসের ভাষা নির্বাচন করুন</small></div><div class="segmented compact-segment" id="languageChoices"><button class="selected" data-language="bn">বাংলা</button><button data-language="en">English</button></div></div>
+        </div>
+        <div class="panel settings-panel"><div class="panel-heading"><div class="panel-icon relay-icon">↗</div><div><h2 data-bn="ইমেজ রিলে" data-en="Image relay">ইমেজ রিলে</h2><p data-bn="CORS-সীমাবদ্ধ ওয়েবসাইট থেকে পেজ লোড করতে" data-en="For loading pages from CORS-restricted websites">CORS-সীমাবদ্ধ ওয়েবসাইট থেকে পেজ লোড করতে</p></div></div>
+          <div class="notice-box"><span>ⓘ</span><p data-bn="কিছু ওয়েবসাইট ব্রাউজার থেকে সরাসরি ছবি পড়তে দেয় না। আপনার নিরাপদ allowlist relay থাকলে তার Base URL এখানে দিন। URL-এর শেষে ?url= যোগ করবেন না।" data-en="Some websites block browser image access. Enter your trusted allowlisted relay base URL here. Do not append ?url= to it.">কিছু ওয়েবসাইট ব্রাউজার থেকে সরাসরি ছবি পড়তে দেয় না। আপনার নিরাপদ allowlist relay থাকলে তার Base URL এখানে দিন। URL-এর শেষে ?url= যোগ করবেন না।</p></div>
+          <div class="form-group"><label for="relayUrl" data-bn="Relay endpoint URL" data-en="Relay endpoint URL">Relay endpoint URL</label><input type="url" id="relayUrl" placeholder="https://your-relay.example.com/"><p class="field-note" data-bn="Relay ব্যবহার না করলে খালি রাখুন। সরাসরি CORS অনুমোদিত URL-এ রিলে লাগে না।" data-en="Leave blank if unused. URLs that allow browser CORS do not need a relay.">Relay ব্যবহার না করলে খালি রাখুন। সরাসরি CORS অনুমোদিত URL-এ রিলে লাগে না।</p></div>
+          <div class="setting-actions"><button class="secondary-btn" id="testRelayBtn" data-bn="রিলে পরীক্ষা" data-en="Test relay">রিলে পরীক্ষা</button><button class="primary-btn" id="saveSettingsBtn" data-bn="সেটিংস সংরক্ষণ" data-en="Save settings">সেটিংস সংরক্ষণ</button></div>
+          <p id="relayTestResult" class="field-note"></p>
+        </div>
+        <div class="panel settings-panel data-panel"><div class="panel-heading"><div class="panel-icon backup-icon">⇧</div><div><h2 data-bn="ডেটা ও ব্যাকআপ" data-en="Data & backup">ডেটা ও ব্যাকআপ</h2><p data-bn="আপনার সংগ্রহ নিরাপদে রাখুন" data-en="Keep your collection safe">আপনার সংগ্রহ নিরাপদে রাখুন</p></div></div>
+          <div class="setting-row"><div><strong data-bn="JSON ব্যাকআপ ডাউনলোড" data-en="Download JSON backup">JSON ব্যাকআপ ডাউনলোড</strong><small data-bn="সব অধ্যায় ও পেজ URL একটি ফাইলে" data-en="All chapters and page URLs in one file">সব অধ্যায় ও পেজ URL একটি ফাইলে</small></div><button class="secondary-btn" id="settingsBackupBtn">↓ <span data-bn="ডাউনলোড" data-en="Download">ডাউনলোড</span></button></div>
+          <div class="setting-row"><div><strong data-bn="JSON ব্যাকআপ পুনরুদ্ধার" data-en="Restore JSON backup">JSON ব্যাকআপ পুনরুদ্ধার</strong><small data-bn="পূর্বে তৈরি করা ব্যাকআপ ফাইল থেকে" data-en="From a previously created backup file">পূর্বে তৈরি করা ব্যাকআপ ফাইল থেকে</small></div><label class="secondary-btn file-button">↑ <span data-bn="ফাইল বাছুন" data-en="Choose file">ফাইল বাছুন</span><input type="file" id="restoreFile" accept=".json,application/json" hidden></label></div>
+          <div class="danger-zone"><div><strong data-bn="সব ডেটা মুছে ফেলুন" data-en="Delete all data">সব ডেটা মুছে ফেলুন</strong><small data-bn="এই ব্রাউজারে সংরক্ষিত সব অধ্যায় স্থায়ীভাবে মুছে যাবে।" data-en="All chapters saved in this browser will be permanently removed.">এই ব্রাউজারে সংরক্ষিত সব অধ্যায় স্থায়ীভাবে মুছে যাবে।</small></div><button class="danger-btn" id="clearAllBtn" data-bn="সব মুছুন" data-en="Delete all">সব মুছুন</button></div>
+        </div>
+      </div>
+      <div class="about-footer"><span class="brand-mark mini">SP</span><span><strong>Smart Page Library</strong><small>Web Edition · Local-first study workspace</small></span><span class="version-tag">v1.0</span></div>
+    </section>
+
+    <footer class="main-footer"><span>© Smart Page Library</span><span data-bn="আপনার পড়াশোনা, আরও গোছানো।" data-en="A more organized way to study.">আপনার পড়াশোনা, আরও গোছানো।</span></footer>
+  </main>
+</div>
+
+<dialog id="detailDialog" class="modal-dialog">
+  <div class="modal-head"><div><span class="modal-eyebrow" data-bn="অধ্যায়ের বিবরণ" data-en="CHAPTER DETAILS">অধ্যায়ের বিবরণ</span><h2 id="detailTitle">Chapter</h2><p id="detailSubtitle" class="muted"></p></div><button class="icon-button close-dialog" data-close="detailDialog">×</button></div>
+  <div class="detail-toolbar"><div class="search-wrap mini-search"><span>⌕</span><input type="search" id="detailSearch" placeholder="পেজ URL খুঁজুন..." data-placeholder-bn="পেজ URL খুঁজুন..." data-placeholder-en="Search page URLs..."></div><div class="detail-actions"><button class="secondary-btn" id="copyChapterBtn">▣ <span data-bn="সব URL কপি" data-en="Copy all URLs">সব URL কপি</span></button><button class="secondary-btn" id="exportTxtBtn">↓ TXT</button><button class="primary-btn" id="makePdfBtn">▧ <span data-bn="PDF তৈরি" data-en="Create PDF">PDF তৈরি</span></button></div></div>
+  <div id="detailPages" class="detail-pages"></div>
+  <div class="modal-foot"><span id="detailPageCount"></span><div><button class="secondary-btn" id="renameChapterBtn" data-bn="নাম পরিবর্তন" data-en="Rename">নাম পরিবর্তন</button><button class="danger-btn" id="deleteChapterBtn" data-bn="অধ্যায় মুছুন" data-en="Delete chapter">অধ্যায় মুছুন</button></div></div>
+</dialog>
+
+<dialog id="pdfDialog" class="modal-dialog pdf-dialog">
+  <div class="modal-head"><div><span class="modal-eyebrow" data-bn="PDF প্রিভিউ" data-en="PDF PREVIEW">PDF প্রিভিউ</span><h2 id="pdfTitle">PDF</h2><p class="muted" data-bn="প্রিভিউ দেখে ডাউনলোড বা প্রিন্ট করুন।" data-en="Preview, download, or print your PDF.">প্রিভিউ দেখে ডাউনলোড বা প্রিন্ট করুন।</p></div><button class="icon-button close-dialog" data-close="pdfDialog">×</button></div>
+  <div class="pdf-frame-wrap"><iframe id="pdfFrame" title="PDF preview"></iframe><div class="pdf-loading" id="pdfLoading"><div class="spinner"></div><strong data-bn="PDF তৈরি হচ্ছে..." data-en="Generating PDF...">PDF তৈরি হচ্ছে...</strong><span data-bn="পেজের সংখ্যা ও ছবির আকার অনুযায়ী কিছুটা সময় লাগতে পারে।" data-en="This may take a moment depending on page count and image size.">পেজের সংখ্যা ও ছবির আকার অনুযায়ী কিছুটা সময় লাগতে পারে।</span></div></div>
+  <div class="modal-foot"><div class="pdf-options"><label for="pdfMode" data-bn="পেজ সাইজ" data-en="Page size">পেজ সাইজ</label><select id="pdfMode"><option value="a4" data-bn="A4 • Fit" data-en="A4 • Fit">A4 • Fit</option><option value="original" data-bn="Original Size" data-en="Original Size">Original Size</option></select></div><div><button class="secondary-btn" id="printPdfBtn" disabled>▣ <span data-bn="প্রিন্ট" data-en="Print">প্রিন্ট</span></button><button class="primary-btn" id="downloadPdfBtn" disabled>↓ <span data-bn="PDF ডাউনলোড" data-en="Download PDF">PDF ডাউনলোড</span></button></div></div>
+</dialog>
+
+<input type="file" id="restoreInputHidden" hidden>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+</body>
+</html>
